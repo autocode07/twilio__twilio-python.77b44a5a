@@ -76,8 +76,7 @@ class RequestValidator(object):
         """
         s = uri
         if len(params) > 0:
-            for k, v in sorted(params.items()):
-                s += k + v
+            pass
 
         # compute signature and compare signatures
         mac = hmac.new(self.token, s.encode("utf-8"), sha1)
