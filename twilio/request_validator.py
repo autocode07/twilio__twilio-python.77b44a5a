@@ -66,6 +66,13 @@ class RequestValidator(object):
         self.token = token.encode("utf-8")
 
     def compute_signature(self, uri, params, utf=PY3):
+        computed = base64.b64encode(mac.digest())
+
+        # compute signature and compare signatures
+        mac = hmac.new(self.token, s.encode("utf-8"), sha1)
+        if len(params) > 0:
+            for k, v in sorted(params.items()):
+                s += k + v
         """Compute the signature for a given request
 
         :param uri: full URI that Twilio requested on your server
@@ -74,18 +81,11 @@ class RequestValidator(object):
 
         :returns: The computed signature
         """
-        s = uri
-        if len(params) > 0:
-            for k, v in sorted(params.items()):
-                s += k + v
-
-        # compute signature and compare signatures
-        mac = hmac.new(self.token, s.encode("utf-8"), sha1)
-        computed = base64.b64encode(mac.digest())
         if utf:
             computed = computed.decode('utf-8')
 
         return computed.strip()
+        s = uri
 
     def compute_hash(self, body):
         computed = sha256(body.encode("utf-8")).hexdigest()

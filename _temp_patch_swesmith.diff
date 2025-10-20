@@ -1,0 +1,170 @@
+diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+new file mode 100644
+index 0000000..cbc305b
+--- /dev/null
++++ b/_temp_patch_swesmith.diff
+@@ -0,0 +1,140 @@
++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++new file mode 100644
++index 0000000..1870116
++--- /dev/null
+++++ b/_temp_patch_swesmith.diff
++@@ -0,0 +1,134 @@
+++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++new file mode 100644
+++index 0000000..d14a3fc
+++--- /dev/null
++++++ b/_temp_patch_swesmith.diff
+++@@ -0,0 +1,115 @@
++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++new file mode 100644
++++index 0000000..044ff7c
++++--- /dev/null
+++++++ b/_temp_patch_swesmith.diff
++++@@ -0,0 +1,109 @@
+++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++++new file mode 100644
+++++index 0000000..f2d367d
+++++--- /dev/null
++++++++ b/_temp_patch_swesmith.diff
+++++@@ -0,0 +1,103 @@
++++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++++new file mode 100644
++++++index 0000000..2e41d2d
++++++--- /dev/null
+++++++++ b/_temp_patch_swesmith.diff
++++++@@ -0,0 +1,97 @@
+++++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++++++new file mode 100644
+++++++index 0000000..de65f2a
+++++++--- /dev/null
++++++++++ b/_temp_patch_swesmith.diff
+++++++@@ -0,0 +1,78 @@
++++++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
++++++++new file mode 100644
++++++++index 0000000..cc4df2e
++++++++--- /dev/null
+++++++++++ b/_temp_patch_swesmith.diff
++++++++@@ -0,0 +1,72 @@
+++++++++diff --git a/_temp_patch_swesmith.diff b/_temp_patch_swesmith.diff
+++++++++new file mode 100644
+++++++++index 0000000..cb133ed
+++++++++--- /dev/null
++++++++++++ b/_temp_patch_swesmith.diff
+++++++++@@ -0,0 +1,24 @@
++++++++++diff --git a/twilio/rest/preview/understand/assistant/style_sheet.py b/twilio/rest/preview/understand/assistant/style_sheet.py
++++++++++index 360fc5d..9faef11 100644
++++++++++--- a/twilio/rest/preview/understand/assistant/style_sheet.py
+++++++++++++ b/twilio/rest/preview/understand/assistant/style_sheet.py
++++++++++@@ -185,15 +185,10 @@ class StyleSheetInstance(InstanceResource):
++++++++++         :rtype: twilio.rest.preview.understand.assistant.style_sheet.StyleSheetInstance
++++++++++         """
++++++++++         super(StyleSheetInstance, self).__init__(version)
++++++++++-
++++++++++-        # Marshaled Properties
++++++++++-        self._properties = {
++++++++++-            'account_sid': payload['account_sid'],
++++++++++-            'assistant_sid': payload['assistant_sid'],
++++++++++-            'url': payload['url'],
++++++++++-            'data': payload['data'],
++++++++++-        }
++++++++++-
+++++++++++    
+++++++++++        # Payload
+++++++++++        self._properties = payload
+++++++++++    
++++++++++         # Context
++++++++++         self._context = None
++++++++++         self._solution = {'assistant_sid': assistant_sid, }
+++++++++diff --git a/twilio/rest/ip_messaging/v1/service/__init__.py b/twilio/rest/ip_messaging/v1/service/__init__.py
+++++++++index 40ecfa6..634d803 100644
+++++++++--- a/twilio/rest/ip_messaging/v1/service/__init__.py
++++++++++++ b/twilio/rest/ip_messaging/v1/service/__init__.py
+++++++++@@ -560,12 +560,7 @@ class ServiceInstance(InstanceResource):
+++++++++         return self._properties['friendly_name']
+++++++++ 
+++++++++     @property
+++++++++-    def date_created(self):
+++++++++-        """
+++++++++-        :returns: The RFC 2822 date and time in GMT when the resource was created
+++++++++-        :rtype: datetime
+++++++++-        """
+++++++++-        return self._properties['date_created']
++++++++++    'date_created': deserialize.iso8601_datetime(payload['date_created']),
+++++++++ 
+++++++++     @property
+++++++++     def date_updated(self):
+++++++++diff --git a/twilio/rest/preview/understand/assistant/style_sheet.py b/twilio/rest/preview/understand/assistant/style_sheet.py
+++++++++index 360fc5d..9faef11 100644
+++++++++--- a/twilio/rest/preview/understand/assistant/style_sheet.py
++++++++++++ b/twilio/rest/preview/understand/assistant/style_sheet.py
+++++++++@@ -185,15 +185,10 @@ class StyleSheetInstance(InstanceResource):
+++++++++         :rtype: twilio.rest.preview.understand.assistant.style_sheet.StyleSheetInstance
+++++++++         """
+++++++++         super(StyleSheetInstance, self).__init__(version)
+++++++++-
+++++++++-        # Marshaled Properties
+++++++++-        self._properties = {
+++++++++-            'account_sid': payload['account_sid'],
+++++++++-            'assistant_sid': payload['assistant_sid'],
+++++++++-            'url': payload['url'],
+++++++++-            'data': payload['data'],
+++++++++-        }
+++++++++-
++++++++++    
++++++++++        # Payload
++++++++++        self._properties = payload
++++++++++    
+++++++++         # Context
+++++++++         self._context = None
+++++++++         self._solution = {'assistant_sid': assistant_sid, }
+++++++diff --git a/twilio/rest/api/v2010/account/transcription.py b/twilio/rest/api/v2010/account/transcription.py
+++++++index f405bc4..8813dc5 100644
+++++++--- a/twilio/rest/api/v2010/account/transcription.py
++++++++++ b/twilio/rest/api/v2010/account/transcription.py
+++++++@@ -72,7 +72,7 @@ class TranscriptionList(ListResource):
+++++++         :returns: Generator that will yield up to limit results
+++++++         :rtype: list[twilio.rest.api.v2010.account.transcription.TranscriptionInstance]
+++++++         """
+++++++-        return list(self.stream(limit=limit, page_size=page_size, ))
++++++++        return list(self.stream(limit=limit, page_size=page_size))
+++++++ 
+++++++     def page(self, page_token=values.unset, page_number=values.unset,
+++++++              page_size=values.unset):
+++diff --git a/twilio/rest/api/v2010/account/transcription.py b/twilio/rest/api/v2010/account/transcription.py
+++index f405bc4..8813dc5 100644
+++--- a/twilio/rest/api/v2010/account/transcription.py
++++++ b/twilio/rest/api/v2010/account/transcription.py
+++@@ -72,7 +72,7 @@ class TranscriptionList(ListResource):
+++         :returns: Generator that will yield up to limit results
+++         :rtype: list[twilio.rest.api.v2010.account.transcription.TranscriptionInstance]
+++         """
+++-        return list(self.stream(limit=limit, page_size=page_size, ))
++++        return list(self.stream(limit=limit, page_size=page_size))
+++ 
+++     def page(self, page_token=values.unset, page_number=values.unset,
+++              page_size=values.unset):
+diff --git a/twilio/rest/preview/understand/assistant/style_sheet.py b/twilio/rest/preview/understand/assistant/style_sheet.py
+index 360fc5d..9faef11 100644
+--- a/twilio/rest/preview/understand/assistant/style_sheet.py
++++ b/twilio/rest/preview/understand/assistant/style_sheet.py
+@@ -185,15 +185,10 @@ class StyleSheetInstance(InstanceResource):
+         :rtype: twilio.rest.preview.understand.assistant.style_sheet.StyleSheetInstance
+         """
+         super(StyleSheetInstance, self).__init__(version)
+-
+-        # Marshaled Properties
+-        self._properties = {
+-            'account_sid': payload['account_sid'],
+-            'assistant_sid': payload['assistant_sid'],
+-            'url': payload['url'],
+-            'data': payload['data'],
+-        }
+-
++    
++        # Payload
++        self._properties = payload
++    
+         # Context
+         self._context = None
+         self._solution = {'assistant_sid': assistant_sid, }
